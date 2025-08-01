@@ -1,0 +1,94 @@
+<div class="container-fluid p-3">
+    <div class="card border-0 mt-2">
+        <div class="card-body">
+            <div>
+                <h5 class="card-title">System User</h5>
+                <small class="card-title-desc">add / update in system user</small>
+            </div>
+            <form [formGroup]="userForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+                <div class="row mt-5">
+                    <div class="col-6">
+                        <div class="form-group mb-3">
+                            <small for="Full Name">Full Name</small>
+                            <input type="text" class="form-control form-control-sm" formControlName="name">
+                            <div *ngIf="f['name'].touched && f['name'].invalid">
+                                <small class="text-danger">Full Name is required</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small for="user_name">User Code</small>
+                            <input type="text" class="form-control form-control-sm" formControlName="user_name">
+                            <div *ngIf="f['user_name'].touched && f['user_name'].invalid">
+                                <small class="text-danger">User Code is required</small>
+                            </div>
+                            <div *ngIf="serverErrors['user_name']">
+                                <small class="text-danger">{{serverErrors['user_name'][0]}}</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small for="password">Password</small>
+                            <input type="password" class="form-control form-control-sm" placeholder="{{isEditMode ? 'Leave black to keep old password!' : 'Enter Passowrd'}}"  formControlName="password">
+                            <div *ngIf="f['password'].touched && f['password'].invalid && !isEditMode">
+                                <small *ngIf="f['password'].errors?. ['required']" class="text-danger">Password is required</small>
+                                <small *ngIf="f['password'].errors?. ['minlength']" class="text-danger">Invalid length (min-6)</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small >D.O.J.</small>
+                            <input type="date" class="form-control form-control-sm" formControlName="doj">
+                            <div *ngIf="f['doj'].touched && f['doj'].invalid" class="text-danger">
+                                <small>Date of joining is required</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group mb-3">
+                            <small for="email">Email</small>
+                            <input type="email" class="form-control form-control-sm" formControlName="email">
+                            <div *ngIf="f['email'].touched && f['email'].invalid" class="text-danger">
+                                <small *ngIf="f['email'].errors?.['required']">Email is required</small>
+                                <small *ngIf="f['email'].errors?.['email']">Invalid Email Id</small>
+                            </div>
+                            <div *ngIf="serverErrors['email']">
+                                <small class="text-danger">{{serverErrors['email'][0]}}</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small for="designation">Designation</small>
+                            <input type="text" class="form-control form-control-sm" formControlName="designation">
+                            <div *ngIf="f['designation'].touched && f['designation'].invalid" class="text-danger">
+                                <small>Designation is required</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small for="user_role">User Role</small>
+                            <select name="user_role" id="user_role" class="form-select form-select-sm" formControlName="user_role">
+                                <option value="">--- Select ---</option>
+                                <option value="admin">Admin</option>
+                                <option value="agent">Agent</option>
+                                <option value="TL">Team Lead</option>
+                            </select>
+                            <div *ngIf="f['user_role'].touched && f['user_role'].invalid" class="text-danger">
+                                <small>User Role is required</small>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <small>Employee Image</small>
+                            <input type="file" class="form-control form-control-sm" (change)="onChange($event)" formControlName="empImg">
+                            <div *ngIf="f['empImg'].touched && f['empImg'].invalid" class="text-danger">
+                                <small>Please select image</small>
+                            </div>
+                            <div>
+                                <img *ngIf="imgPrivew" height="200px" width="150px" [src]="imgPrivew" alt="Privew">
+                            </div>
+                        </div>
+                        <div class="form-group mt-5 float-end">
+                            <button class="btn btn-sm btn-primary" type="submit" value="Submit">Submit</button>
+                            <button class="btn btn-sm btn-secondary ms-2" (click)="onCancel()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

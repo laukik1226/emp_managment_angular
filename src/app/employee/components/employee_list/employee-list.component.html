@@ -1,0 +1,35 @@
+<div class="container-fluid mt-3">
+    <p class="fw-bold fs-5">/ Employee List</p>
+    <div class="card">
+        <div class="container-fluid mt-3">
+            <a class="btn btn-sm btn-success float-end me-2 mb-3" routerLink="/addEmployee"><i class="mdi mdi-account-plus"></i></a>
+            <table class="table table-striped mt-3" border="1" cellpadding="5">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Designation</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let emp of employees; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.mobile }}</td>
+                <td>{{ emp.designation }}</td>
+                <td>
+                    <a (click)="onEdit(emp.id)"  href="javascript:void(0)"><span class="mdi mdi-account-edit fs-3"></span>
+                    </a>
+                    <a (click)="deleteEmp(emp.id)" href="javascript:void(0)"><span class="mdi mdi-delete-outline fs-3 text-danger"></span>
+                    </a>
+                </td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="container-fluid p-3">
+    <p class="fw-bold fs-5">/ Edit employee</p>
+    <div class="card border-0">
+        <div class="card-body">
+            <form [formGroup]="empForm" (ngSubmit)="onSubmit()">
+                <div class="for-group row mt-3">
+                    <div class="col-6">
+                        <label class="form-label">Name:</label>
+                        <input type="text" class="form-control form-control-sm ms-2" formControlName="name" />
+                        <div *ngIf="f['name'].touched && f['name'].invalid" class="text-center">
+                            <small class="text-danger">Name is required</small>
+                        </div>
+                    </div>
+                    <div class="col-6"> 
+                        <div class="">
+                            <label class="form-label">Email:</label>
+                            <input type="email" class="form-control form-control-sm ms-2" formControlName="email" />
+                        </div>
+                        <div class="text-danger text-center" *ngIf="f['email'].touched && f['email'].invalid">
+                            <small *ngIf="f['email'].errors?.['required']">Email is required</small>
+                            <small *ngIf="f['email'].errors?.['email']">Invalid email format</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row mt-3">
+                    <div class="col-6">
+                        <label class="form-label">mobile:</label>
+                        <input type="text" class="form-control form-control-sm ms-2" formControlName="mobile" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Designation:</label>
+                        <input type="text" class="form-control form-control-sm ms-2" formControlName="designation" />
+                    </div>
+                </div>
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary btn-sm" type="submit">Update</button>
+                    <button class="btn btn-sm btn-secondary ms-3" (click)="onCancel()" >Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+
+.main-content-open {
+  margin-left: 240px;   /* width of fixed sidebar */
+  transition: margin-left 0.3s ease;
+  margin-top: 56px;     /* height of fixed navbar */
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  background-color: #e7e7e7;
+}
+.main-content-closed{
+  margin-top: 56px;     /* height of fixed navbar */
+  transition: margin-left 0.3s ease;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  background-color: #e7e7e7;
+}

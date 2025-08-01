@@ -1,0 +1,87 @@
+.sidebar {
+    width: 240px;
+    transition: width 0.3s ease;
+    position: relative;
+    min-height: 100%;
+    font-size: small;
+  }
+.sidebarFlow{
+  overflow-y: auto !important;
+  position:fixed !important;
+}
+  
+  .sidebar.collapsed {
+    width: 60px;
+  }
+  .submenu-flyout {
+    min-width: 200px;
+    left: 100%; /* Start right after the parent menu */
+    top: 0;
+    background-color: white;
+    border-radius: 0.25rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .sub-width{
+    width: 190px !important;
+  }
+  
+  /* Icon styling */
+  .accordion-button .icon {
+    display: inline-block;
+    width: 24px;
+    text-align: center;
+    margin-right: 8px;
+    font-size: 1.2rem;
+  }
+  
+  /* Label hides when collapsed */
+  .sidebar.collapsed .accordion-button .label {
+    display: none;
+  }
+  
+  /* Prevent pointer events on collapsed buttons (optional) */
+  .sidebar.collapsed .accordion-button.collapsed {
+    pointer-events: auto;
+  }
+  
+  /* Hide submenu links when collapsed & not hovered */
+  .sidebar.collapsed ul.nav.flex-column li {
+    display: none;
+  position: absolute;
+  top: 0; /* Aligns with the hovered item */
+  left: 50px; /* Right next to the sidebar */
+  background-color: #222;
+  min-width: 180px;
+  z-index: 1000;
+  padding: 0;
+  }
+  .sidebar.collapsed ul.nav.flex-column li {
+    position: fixed;
+    left: 20px; 
+    position: relative; 
+    min-width: 200px;
+    background-color: #222;
+    z-index: 1050;
+  }
+  
+  
+  /* Show submenu links when hovered on that menu */
+  .sidebar.collapsed
+    .accordion-item:hover
+    ul.nav.flex-column li {
+      display: block;
+
+  }
+  
+  /* Adjust accordion button style when collapsed */
+  .sidebar.collapsed .accordion-button {
+    padding-left: 0.75rem;
+  }
+  
+  .btn-arrow::after {
+    filter: brightness(0) invert(1); /* converts to white */
+    // display: none !important;
+    font-size: x-small;
+
+  }
+  

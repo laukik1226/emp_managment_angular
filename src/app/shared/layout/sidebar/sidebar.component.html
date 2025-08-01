@@ -1,0 +1,97 @@
+  <div class="sidebar bg-dark text-white vh-100 d-flex flex-column top-0 start-0 z-2"  [class.collapsed]="isCollapsed"
+   [ngClass]="!isCollapsed ? 'sidebarFlow' : '' ">
+    <div class="p-3" *ngIf="!isCollapsed">
+      <img src="images/mist_logo.png" class="bg-light"  height="50px;" width="100%;">
+    </div>
+    <div class="bg-dark p-2" *ngIf="isCollapsed">
+      <img src="images/test_round.png"  height="40px;">
+    </div>
+    <div class="accordion accordion-flush flex-grow-1" [ngClass]="isCollapsed ? 'p-2' : ''" id="sidebarAccordion"> 
+        <div class=" bg-dark border-0" (mouseenter)="onMenuMouseEnter('dashboard')" (mouseleave)="onMenuMouseLeave()">
+          <p class="accordion-header" [ngClass]="hoveredMenu == 'dashboard' ? 'opacity-100' : 'opacity-50'">
+            <a
+              class="accordion-button bg-dark text-white collapsed"
+              style="cursor: pointer; text-decoration: none;">
+              <small *ngIf="isCollapsed" class="mdi mdi-view-dashboard"></small>
+              <small class="label"><i class="mdi mdi-view-dashboard me-2"></i>Dashboard</small>
+            </a>
+          </p>
+        </div>
+      <!-- System Setting -->
+        <div class="accordion-item bg-dark border-0 position-relative"
+          (mouseenter)="onMenuMouseEnter('systemSetting')"
+          (mouseleave)="onMenuMouseLeave()" id="settingAcc">
+
+          <p class="accordion-header" [ngClass]="hoveredMenu === 'systemSetting' ? 'opacity-100' : 'opacity-50'">
+            <button
+              class="accordion-button bg-dark text-white collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#systemSetting"
+              aria-expanded="false"
+              aria-controls="systemSetting"
+              [attr.tabindex]="isCollapsed ? -1 : 0"
+              [ngClass]="!isCollapsed ? 'btn-arrow' : '' ">
+              <span *ngIf="isCollapsed" class="mdi mdi-cog"></span>
+              <small class="label" *ngIf="!isCollapsed"><i class="mdi mdi-cog me-2"></i>System Setting</small>
+            </button>
+          </p>
+
+          <!-- Single submenu block handling both collapsed and expanded states -->
+          <div
+            class="submenu-container accordion-collapse collapse bg-dark sub-width"
+            data-bs-parent="#sidebarAccordion"        
+            id="systemSetting"
+            [ngClass]="{
+              'position-absolute start-100 top-0 bg-dark z-3': isCollapsed && hoveredMenu === 'systemSetting',
+              'd-none': isCollapsed && hoveredMenu !== 'systemSetting'
+            }">
+
+            <ul class="list-unstyled m-0 bg-dark text-white ms-3" [ngClass]="isCollapsed ? 'p-2' : 'ps-4' ">
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)"  routerLink="department">Department</a></li>
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)" routerLink="/role">Role</a></li>
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)" routerLink="/role-permission">Role Permission</a></li>
+            </ul>
+          </div>
+        </div>
+      <!-- User Master -->
+        <div class="accordion-item bg-dark border-0 position-relative"
+          (mouseenter)="onMenuMouseEnter('userMaster')"
+          (mouseleave)="onMenuMouseLeave()" id="umMian">
+
+          <p class="accordion-header" [ngClass]="hoveredMenu === 'userMaster' ? 'opacity-100' : 'opacity-50'">
+            <button
+              class="accordion-button bg-dark text-white collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#userMaster"
+              aria-expanded="false"
+              aria-controls="userMaster"
+              [attr.tabindex]="isCollapsed ? -1 : 0"
+              [ngClass]="!isCollapsed ? 'btn-arrow' : '' ">
+              <small *ngIf="isCollapsed" class="mdi mdi-account-box"></small>
+              <small class="label" *ngIf="!isCollapsed"><i class="mdi mdi-account-box me-2"></i>User Master</small>
+            </button>
+          </p>
+
+          <!-- Single submenu block handling both collapsed and expanded states -->
+          <div
+            class="submenu-container accordion-collapse collapse bg-dark sub-width"
+            data-bs-parent="#sidebarAccordion"        
+            id="userMaster"
+            [ngClass]="{
+              'position-absolute start-100 top-0 bg-dark z-3': isCollapsed && hoveredMenu === 'userMaster',
+              'd-none': isCollapsed && hoveredMenu !== 'userMaster'
+            }">
+
+            <ul class="list-unstyled m-0 bg-dark text-white ms-3" [ngClass]="isCollapsed ? 'p-2' : 'ps-4' ">
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)" routerLink="/users">Users</a></li>
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)" routerLink="/user-logs">User Logs</a></li>
+              <li class="p-2"><a class="nav-link" href="javascript:void(0)" routerLink="/user-placement">User Placement</a></li>
+            </ul>
+          </div>
+        </div>
+      <!-- Add other accordion items similarly -->
+    </div>
+  </div>
+  
